@@ -1,0 +1,34 @@
+*scratchy.txt*  Catch command output in a scratch buffer
+
+==============================================================================
+COMMANDS                                                    *scratchy-commands*
+
+:Scratchy {cmd}         Run {cmd} (any Ex command) and show its output in the
+                        scratch window, replacing the previous content.
+:Scratchy! {cmd}        Same, but append below a "--- :cmd ---" separator.
+:Scratchy !{shell}      Run a shell command and show its output.
+:Scratchy               Toggle the scratch window.
+:ScratchyMessages       Shortcut for ":Scratchy messages".
+:ScratchyRerun          Run the last command again.
+:ScratchyClear          Empty the buffer.
+:ScratchyHistory        List previous commands (newest first).
+:ScratchyAbout          Show the full mascot.
+
+In the scratch window: q closes, r reruns, gh shows history.
+
+MAPPINGS                                                    *scratchy-mappings*
+
+<Plug>(scratchy-toggle)  <Plug>(scratchy-messages)  <Plug>(scratchy-rerun)
+
+Set g:scratchy_default_mappings = 1 for <leader>sc, <leader>sm, <leader>sr.
+
+OPTIONS                                                      *scratchy-options*
+
+g:scratchy_height            Window height (default 12)
+g:scratchy_focus             Move cursor into the window after a run (0)
+g:scratchy_splash            Show the mascot on an empty buffer (1)
+g:scratchy_history           Commands kept in history (50)
+g:scratchy_mascot            Statusline mascot ('=^..^=')
+g:scratchy_default_mappings  Define the default mappings (0)
+
+ vim:tw=78:ft=help:norl:
